@@ -107,7 +107,8 @@ run: ~26 s. Full JSON descriptions (incl. colour histograms, poses, segment mome
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2015/repos/RoboSherlock__robosherlock
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/RoboSherlock__robosherlock.git
+cd RoboSherlock__robosherlock
 docker build --progress=plain --network=host -t osrr/robosherlock__robosherlock:demo .
 docker run --rm --name osrr_robosherlock -e ROS_MASTER_URI=http://localhost:11458 osrr/robosherlock__robosherlock:demo
 # options: -e ITERS=10, -e RUN_TESTS=0, -e AE=u_test
