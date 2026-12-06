@@ -4,23 +4,23 @@ year: 2015
 repo: RoboSherlock__robosherlock
 url: https://github.com/RoboSherlock/robosherlock
 commit: a33b8a7
-paper: RoboSherlock: Unstructured information processing for robot perception
+paper: "RoboSherlock: Unstructured information processing for robot perception"
 languages: C++, C/C++ (vendored UIMA C++), Python
 ros: ROS 1 Kinetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/rs_replication_demo/ (package.xml, CMakeLists.txt, src/rs_demo.cpp, descriptors/analysis_engines/replication_demo.yaml)
 base_image: ros:kinetic-ros-base-xenial
-gpu_required: no
+gpu_required: "no"
 data: bundled (one RGB-D Kinect frame in robosherlock/samples)
 demo: headless UIMA pipeline (planes, PCL + image segmentation, ClusterMerger, geometry/colour/shape annotators, MongoDB StorageWriter) on the bundled RGB-D frame, 5 iterations, plus the upstream gtest suite (40 tests)
 run_command: docker build --progress=plain --network=host -t osrr/robosherlock__robosherlock:demo . && docker run --rm --name osrr_robosherlock -e ROS_MASTER_URI=http://localhost:11458 osrr/robosherlock__robosherlock:demo
 result: success
-result_detail: 12-annotator AE on sample frame: 1 plane, 6 object hypotheses (3 PCL clusters + 3 image segments, size/shape annotated), ~1.4 s/frame on CPU (1.06 s PrimitiveShapeAnnotator); upstream gtest 40/40 passed; scene stored in MongoDB
+result_detail: "12-annotator AE on sample frame: 1 plane, 6 object hypotheses (3 PCL clusters + 3 image segments, size/shape annotated), ~1.4 s/frame on CPU (1.06 s PrimitiveShapeAnnotator); upstream gtest 40/40 passed; scene stored in MongoDB"
 fixes: rapidjson submodule not checked out -> cloned at pinned f54b0e4; expired ROS key (Kinetic snapshots); openjdk-8-jdk (not -headless) for JNI AWT headers; robosherlock_msgs generated first (missing CMake dependency -> parallel build race in rs_tracking); coverage flags of catkin.options dropped; USER env set; demo driver exits with _exit to avoid ld.so dl-close assertion at plugin unload
 image_size: 2.76 GB
 build_minutes: 13 (catkin step 9 min, -j4, on a busy host)
 work_minutes: 75
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
