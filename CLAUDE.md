@@ -42,3 +42,10 @@ Annotators/AEs are found via ROS package paths of robosherlock and packages depe
 docker build --progress=plain --network=host -t osrr/robosherlock__robosherlock:demo .
 docker run --rm --name osrr_robosherlock -e ROS_MASTER_URI=http://localhost:11458 osrr/robosherlock__robosherlock:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/robosherlock__robosherlock:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/robosherlock__robosherlock:demo osrr/robosherlock__robosherlock:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
