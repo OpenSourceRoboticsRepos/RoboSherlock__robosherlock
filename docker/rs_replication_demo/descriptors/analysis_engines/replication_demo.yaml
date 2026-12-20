@@ -1,0 +1,22 @@
+# Paper-style perception pipeline (RoboSherlock ICRA 2015): segmentation experts (planes, point-cloud
+# and image clusters) merged into object hypotheses, then annotators adding geometry, colour and shape.
+# Input: the RGB-D frame bundled in robosherlock/samples (DataLoader camera, config_data_loader_utest.ini)
+ae:
+  name: replication_demo
+fixedflow:
+  - CollectionReader
+  - ImagePreprocessor
+  - PointCloudFilter
+  - NormalEstimator
+  - PlaneAnnotator
+  - PointCloudClusterExtractor
+  - ImageSegmentationAnnotator
+  - ClusterMerger
+  - Cluster3DGeometryAnnotator
+  - ClusterColorHistogramCalculator
+  - PrimitiveShapeAnnotator
+  - StorageWriter
+CollectionReader:
+  camera_config_files: ['config_data_loader_utest.ini']
+StorageWriter:
+  storagedb: 'ReplicationScenes'
